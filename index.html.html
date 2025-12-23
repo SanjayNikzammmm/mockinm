@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockin - Simple. Be Unique.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Roboto", sans-serif;
+      background-color: #fdfaf6;
+      color: #1c1c1c;
+      overflow-x: hidden;
+    }
+
+    /* ---------- GLASS BREAK INTRO ---------- */
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #fdfaf6 0%, #e9e3da 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      overflow: hidden;
+      animation: fadeIntro 1.5s ease forwards 3s;
+    }
+
+    #intro h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 48px;
+      color: #2a3b2d;
+      position: relative;
+      letter-spacing: 2px;
+      animation: textShatter 1.2s ease forwards 1.2s;
+    }
+
+    @keyframes textShatter {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0);
+      }
+      60% {
+        transform: scale(1.1) rotate(2deg);
+        opacity: 0.7;
+        filter: blur(1px);
+      }
+      100% {
+        transform: scale(0.8) rotate(-6deg);
+        opacity: 0;
+        filter: blur(6px);
+      }
+    }
+
+    @keyframes fadeIntro {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    /* ---------- GLOBAL ANIMATIONS ---------- */
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #fdfaf6;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      color: #2a3b2d;
+      transition: transform 0.3s ease;
+    }
+
+    .logo h1:hover {
+      transform: scale(1.05);
+    }
+
+    .logo p {
+      font-size: 14px;
+      color: #9b814f;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: #2a3b2d;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #bfa46f;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px 20px;
+      background: linear-gradient(rgba(253, 250, 246, 0.85), rgba(253, 250, 246, 0.85)),
+        url("https://images.unsplash.com/photo-1616469829935-c2f66b0f01e1?auto=format&fit=crop&w=1950&q=80") center/cover no-repeat;
+      animation: fadeUp 1s ease forwards 3.2s;
+    }
+
+    .hero h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 46px;
+      color: #2a3b2d;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #3c3c3c;
+      font-weight: 400;
+    }
+
+    /* ---------- SEARCH ---------- */
+    .search-bar {
+      text-align: center;
+      margin: 40px auto 20px;
+      animation: fadeUp 1s ease forwards 3.5s;
+    }
+
+    .search-bar input {
+      width: 80%;
+      max-width: 500px;
+      padding: 12px 20px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-bar input:focus {
+      border-color: #bfa46f;
+      box-shadow: 0 0 8px rgba(191, 164, 111, 0.3);
+    }
+
+    /* ---------- DEALS ---------- */
+    .deals {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+      animation: fadeUp 1s ease forwards 3.8s;
+    }
+
+    .deals h2 {
+      font-family: "Playfair Display", serif;
+      color: #2a3b2d;
+      margin-bottom: 25px;
+      font-size: 28px;
+      text-align: center;
+    }
+
+    .deal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .deal-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .deal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .deal-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .deal-info {
+      padding: 15px;
+    }
+
+    .deal-info h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      color: #2a3b2d;
+      margin-bottom: 5px;
+    }
+
+    .deal-info p {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .discount {
+      color: #bfa46f;
+      font-weight: bold;
+    }
+
+    .deal-info a {
+      display: inline-block;
+      background: #bfa46f;
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .deal-info a:hover {
+      background: #9b814f;
+    }
+
+    /* ---------- PRODUCTS ---------- */
+    .products {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      animation: fadeUp 1s ease forwards 4.1s;
+    }
+
+    .product-card {
+      background-color: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #2a3b2d;
+    }
+
+    .product-info p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .product-info a {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #bfa46f;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+
+    .product-info a:hover {
+      background-color: #9b814f;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background-color: #fdfaf6;
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #e0e0e0;
+      font-size: 14px;
+      color: #555;
+      animation: fadeUp 1s ease forwards 4.3s;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        margin-top: 10px;
+      }
+
+      .hero h2 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="intro"><h1>Mockin</h1></div>
+
+  <header class="fade-section">
+    <div class="logo">
+      <h1>Mockin</h1>
+      <p>Simple. Be Unique.</p>
+    </div>
+    <nav>
+      <a href="#deals">Deals</a>
+      <a href="#products">Shop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero fade-section">
+    <h2>Timeless Style, Redefined</h2>
+    <p>You’ll get clothing, shoes, and gadgets — all in one elegant space.</p>
+  </section>
+
+  <div class="search-bar fade-section">
+    <input type="text" id="searchInput" placeholder="Search Mockin collections..." />
+  </div>
+
+  <section class="deals fade-section" id="deals">
+    <h2>🔥 Today’s Deals</h2>
+    <div class="deal-grid" id="dealGrid"></div>
+  </section>
+
+  <section class="products fade-section" id="products">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80" alt="Clothing" />
+      <div class="product-info">
+        <h3>Modern Minimal Shirt</h3>
+        <p>Soft cotton. Subtle power.</p>
+        <a href="https://www.amazon.com" target="_blank">Shop Now</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80" alt="Shoes" />
+      <div class="product-info">
+        <h3>Classic Leather Loafers</h3>
+        <p>Handcrafted for the confident.</p>
+        <a href="https://www.amazon.com" target="_blank">Shop Now</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Gadget" />
+      <div class="product-info">
+        <h3>Smart Audio Essentials</h3>
+        <p>Luxury meets performance.</p>
+        <a href="https://www.amazon.com" target="_blank">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade-section">
+    &copy; 2025 Mockin. All rights reserved.
+  </footer>
+
+  <script>
+    // Fade sections after intro
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.querySelectorAll(".fade-section").forEach((el, i) => {
+          setTimeout(() => el.classList.add("fade-in"), i * 150);
+        });
+      }, 3000);
+    });
+
+    // Fake Amazon-like deals
+    const deals = [
+      { name: "Premium Leather Wallet", price: "$39.99", discount: "20% off", img: "https://images.unsplash.com/photo-1623330188314-8fceea60b7b4?auto=format&fit=crop&w=600&q=80", link: "https://www.amazon.com" },
+      { name: "Wireless Headphones", price: "$79.99", discount: "35% off", img: "https://images.unsplash.com/photo-1585386959984-a41552231693?auto=format&fit=crop&w=600&q=80", link: "https://www.amazon.com" },
+      { name: "Luxury Timepiece", price: "$249.99", discount: "15% off", img: "https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=600&q=80", link: "https://www.amazon.com" }
+    ];
+
+    const dealGrid = document.getElementById("dealGrid");
+    deals.forEach(d => {
+      const card = document.createElement("div");
+      card.className = "deal-card";
+      card.innerHTML = `
+        <img src="${d.img}" alt="${d.name}">
+        <div class="deal-info">
+          <h3>${d.name}</h3>
+          <p><span class="discount">${d.discount}</span> — Now ${d.price}</p>
+          <a href="${d.link}" target="_blank">View Deal</a>
+        </div>`;
+      dealGrid.appendChild(card);
+    });
+
+    // Live search
+    document.getElementById("searchInput").addEventListener("input", e => {
+      const filter = e.target.value.toLowerCase();
+      document.querySelectorAll(".product-card").forEach(card => {
+        const match = card.querySelector("h3").textContent.toLowerCase().includes(filter);
+        card.style.display = match ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
